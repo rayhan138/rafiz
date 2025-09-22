@@ -1,0 +1,51 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rotating Curved Text</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .rotate {
+      animation: spin 5s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    text {
+      fill: blue;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<svg width="400" height="400">
+  <g class="rotate">
+    <defs>
+      <path id="circlePath" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0" />
+    </defs>
+    <text>
+      <textPath href="#circlePath" startOffset="50%" text-anchor="middle">
+        my name is rafiz
+      </textPath>
+    </text>
+  </g>
+</svg>
+
+</body>
+</html>
+```
